@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Главная — CloudSaaS Monitor{% endblock %}
+{% block content %}
+<div class="hero p-5 bg-light rounded-3 mb-4">
+  <h1>SaaS-платформа мониторинга облачных ресурсов</h1>
+  <p class="lead">Зачётная работа по дисциплине «Основы DevOps», вариант 19.</p>
+  <p>Паттерн защиты от угрозы «отказ в обслуживании» (УБИ 140) в контейнерной инфраструктуре.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.register') }}">Регистрация</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('main.login') }}">Вход</a>
+</div>
+<ul class="list-group">
+  <li class="list-group-item"><strong>nginx</strong> — обратный прокси, rate limiting, порт 8080</li>
+  <li class="list-group-item"><strong>Flask</strong> — обработка данных и сервис безопасности DoS</li>
+  <li class="list-group-item"><strong>PostgreSQL + pgAdmin</strong> — БД и администрирование</li>
+</ul>
+{% endblock %}

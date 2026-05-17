@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+.git
+.env
+data/test_traffic.csv
+report/
+*.md
+assets/

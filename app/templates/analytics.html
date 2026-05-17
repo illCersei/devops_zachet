@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Аналитика{% endblock %}
+{% block content %}
+<h2>Интеллектуальная обработка данных трафика</h2>
+<p class="text-muted">{{ ml_summary }}</p>
+<p>Записей в выборке: {{ total_records }}, аномальных IP: {{ anomaly_count }}</p>
+
+<h4>Табличное представление (агрегация по IP)</h4>
+<div class="analytics-section mb-4">
+  {{ table_html|safe }}
+</div>
+
+<h4 class="mt-4">Графическое представление</h4>
+<p class="text-muted small">Слева — запросы по IP; справа — динамика по минутам (красное — заблокированные).</p>
+<div class="chart-wrap border rounded p-2 bg-white">
+  <img src="data:image/png;base64,{{ chart_base64 }}" alt="График трафика" class="img-fluid d-block mx-auto" style="max-width:100%;height:auto;">
+</div>
+{% endblock %}

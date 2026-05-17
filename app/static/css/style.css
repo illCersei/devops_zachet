@@ -1,0 +1,41 @@
+.hero {
+  border: 1px solid #dee2e6;
+}
+
+/* Таблица аналитики — без «съезжания» */
+.analytics-table {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 0;
+}
+
+.analytics-table table {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 0 !important;
+  table-layout: auto;
+  word-break: break-word;
+}
+
+.analytics-table th,
+.analytics-table td {
+  vertical-align: middle;
+  white-space: nowrap;
+  padding: 0.5rem 0.75rem;
+}
+
+.analytics-table th:first-child,
+.analytics-table td:first-child {
+  white-space: normal;
+  min-width: 8rem;
+}
+
+.chart-wrap {
+  overflow: hidden;
+}
+
+.chart-wrap img {
+  max-width: 100%;
+  height: auto;
+}

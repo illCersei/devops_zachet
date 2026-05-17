@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CloudSaaS Monitor{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('main.index') }}">CloudSaaS Monitor</a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link text-white" href="{{ url_for('main.index') }}">Главная</a>
+        <a class="nav-link text-white" href="{{ url_for('main.register') }}">Регистрация</a>
+        <a class="nav-link text-white" href="{{ url_for('main.login') }}">Вход</a>
+        {% if session.get('user_id') %}
+        <a class="nav-link text-white" href="{{ url_for('main.profile') }}">Профиль</a>
+        <a class="nav-link text-white" href="{{ url_for('analytics.dashboard') }}">Аналитика</a>
+        <a class="nav-link text-white" href="{{ url_for('main.logout') }}">Выход</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
